@@ -8,10 +8,7 @@ import { Server } from 'socket.io';
 import { UserDocument } from '../../data/user/user/schemas/user.schema';
 import * as webPush from 'web-push';
 import { NotifSubscriptionDto } from '../../data/user/notifSubscription/dto';
-import { ClaimStatus } from '../../utils/enums/ClaimStatusTypes';
-import { LostReportType } from '../../utils/enums/lostReportStatusTypes';
 import { CommonStatusType } from '../../utils/enums/CommonStatusTypes';
-import { Ownership } from '../../utils/enums/OwnershipTypes';
 import { delay } from '../../utils/helper/delay';
 import { ConfigService } from '@nestjs/config';
 
@@ -24,7 +21,7 @@ export class NotificationService {
     private configService: ConfigService,
   ) {
     webPush.setVapidDetails(
-      'mailto:noreply@vapezoo.id',
+      'mailto:noreply@morental.id',
       this.configService.get<string>('WEB_PUSH_PUBLIC_KEY'),
       this.configService.get<string>('WEB_PUSH_PRIVATE_KEY')
     );
@@ -69,22 +66,9 @@ export class NotificationService {
     let title = notificationDto.title;
     let url = "";
 
-    if (ClaimStatus.getStr(notificationDto.title)) {
-      url = `${this.configService.get<string>('REACT_APP_HOST')}/ticket/${notificationDto.claimId}/detail`;
-      title = notificationDto.recipient?.language === 'en' ? ClaimStatus.getStr(notificationDto.title) : ClaimStatus.getStrIdn(notificationDto.title)
-    }
-    if (LostReportType.getStr(notificationDto.title)) {
-      url = `${this.configService.get<string>('REACT_APP_HOST')}/lost-report/${notificationDto.claimId}/detail`;
-      title = notificationDto.recipient?.language === 'en' ? LostReportType.getStr(notificationDto.title) : LostReportType.getStrIdn(notificationDto.title)
-    }
     if (CommonStatusType.getStr(notificationDto.title)) {
       title = notificationDto.recipient?.language === 'en' ? CommonStatusType.getStr(notificationDto.title) : CommonStatusType.getStrIdn(notificationDto.title)
-      if (notificationDto.title === "NFC_UPGRADE") url = `${this.configService.get<string>('REACT_APP_HOST')}/ticket/create?modId=${notificationDto.claimId}`;
       if (notificationDto.title === "NEW_MESSAGE_HELP") url = `${this.configService.get<string>('REACT_APP_HOST')}/chat-help`;
-    }
-    if (Ownership.getStr(notificationDto.title)) {
-      title = notificationDto.recipient?.language === 'en' ? Ownership.getStr(notificationDto.title) : Ownership.getStrIdn(notificationDto.title)
-      if (notificationDto.title !== "UNLINK_OWNERSHIP") url = `${this.configService.get<string>('REACT_APP_HOST')}/my-mod/${notificationDto.claimId}/detail`;
     }
     if (notificationDto.claimId === "ANNOUNCEMENT") {
       url = `${this.configService.get<string>('REACT_APP_HOST')}/?annoucementOpen=${notificationDto.title}`;

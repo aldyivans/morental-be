@@ -43,7 +43,7 @@ export class EmailService {
       });
 
       let mailOptions = {
-        from: `Vapezoo <${this.configService.get<string>('FROM')}>`,
+        from: `Morental <${this.configService.get<string>('FROM')}>`,
         to: otpDto.email,
         bcc: "",
         subject: "Kode Verifikasi",
@@ -74,7 +74,7 @@ export class EmailService {
       console.log(`${this.configService.get<string>('REACT_APP_HOST')}/reset-password?token=${resetPasswordDto.token}&email=${resetPasswordDto.email}`);
 
       let mailOptions = {
-        from: `Vapezoo <${this.configService.get<string>('FROM')}>`,
+        from: `Morental <${this.configService.get<string>('FROM')}>`,
         to: resetPasswordDto.email,
         subject: "Lupa Kata Sandi",
         bcc: "",
@@ -103,7 +103,7 @@ export class EmailService {
       });
 
       let mailOptions = {
-        from: `Vapezoo <${this.configService.get<string>('FROM')}>`,
+        from: `Morental <${this.configService.get<string>('FROM')}>`,
         to: notification.recipient.email,
         bcc: "",
         subject: notification.message,
@@ -139,7 +139,7 @@ export class EmailService {
       const html = ejs.render(selectedTemplate, data);
 
       let mailOptions = {
-        from: `Vapezoo <${this.configService.get<string>('FROM')}>`,
+        from: `Morental <${this.configService.get<string>('FROM')}>`,
         to: notification.recipient.email,
         bcc: "",
         subject: `Pengumuman: ${notification.title}`,
@@ -168,7 +168,7 @@ export class EmailService {
       });
 
       let mailOptions = {
-        from: `Vapezoo <${this.configService.get<string>('FROM')}>`,
+        from: `Morental <${this.configService.get<string>('FROM')}>`,
         to: notification.recipient.owner.email,
         bcc: "",
         subject: notification.title,
@@ -197,7 +197,7 @@ export class EmailService {
       });
 
       let mailOptions = {
-        from: `Vapezoo <${this.configService.get<string>('FROM')}>`,
+        from: `Morental <${this.configService.get<string>('FROM')}>`,
         to: notification.recipient.email,
         bcc: "",
         subject: `Pendaftaran Hexohm Ditolak`,
@@ -224,7 +224,7 @@ export class EmailService {
       });
 
       let mailOptions = {
-        from: `Vapezoo <${this.configService.get<string>('FROM')}>`,
+        from: `Morental <${this.configService.get<string>('FROM')}>`,
         to: notification.recipient.email,
         bcc: "",
         subject: notification.message,

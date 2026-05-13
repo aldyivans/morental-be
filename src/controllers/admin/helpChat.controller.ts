@@ -145,7 +145,7 @@ export class AdminHelpChatController {
 
     const notification: NotificationDto = {
       title: "NEW_MESSAGE_HELP",
-      message: `1 Pesan Baru dari Vapezoo`,
+      message: `1 Pesan Baru dari Morental`,
       isRead: "0",
       recipient: user,
       claimId: createHelpChatDto.user,
