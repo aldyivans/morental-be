@@ -1,0 +1,143 @@
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <title>
+    <%= title %>
+  </title>
+</head>
+
+<body style="margin: 0;font-family: 'Roboto', sans-serif; color: black;">
+  <!-- this ensures Gmail doesn't trim the email -->
+  <span style="opacity: 0">
+    <%= randomness %>
+  </span>
+  <div style="background-color: #f5f5f5; padding: 32px; width: 100%;box-sizing: border-box;">
+    <div style="background-color: #161616; padding: 32px; border-radius: 8px;max-width: 500px;margin: 0 auto;">
+      <div class="header" style="margin-bottom: 32px; display: flex;">
+        <img src="https://dashboard.vapezoo.com/assets/logo2.png" style="width: 170px; margin: 0 auto;">
+      </div>
+
+      <div style="height: 1px;background-color: #333;width: 100%;margin-bottom: 32px;"></div>
+
+      <div class="content" style="margin-bottom: 32px; text-align: center;">
+        <!-- Greeting -->
+        <p style="font-size:16px;color:#ccc;">
+          Halo, <b style="color:#fff;">{{nama_user}}</b> 👋
+        </p>
+
+        <h2 style="margin:10px 0 15px;color:#fff;">
+          <%= title %>
+        </h2>
+
+        <p style="font-size:14px;color:#aaa;line-height:1.6;">
+          <%= message %>
+        </p>
+
+        <!-- Benefit Box -->
+        <div style="background:#111;border-radius:10px;padding:15px;margin:20px 0;text-align:left;">
+          <p style="margin:5px 0;color:#fff;">✔ Tanpa biaya</p>
+          <p style="margin:5px 0;color:#fff;">✔ Proses cepat</p>
+          <p style="margin:5px 0;color:#fff;">✔ Eksklusif untuk Anda</p>
+        </div>
+
+        <div style="
+border:1px solid #333;
+        border-radius: 5px;
+        padding: 12px;
+        color: #fff;
+        margin-bottom: 16px;
+        ">
+          <div style="margin-bottom: 10px;">
+            <p style="
+            margin: 0;
+            font-size: 16px;
+            margin-bottom: 4px;
+            color: #ccc;
+            ">Hex ID:</p>
+            <p style="
+            font-size: 16px;
+            color: #4376ff;
+            font-weight: 500;
+          margin: 0;
+          ">
+              <%= hexId %>
+            </p>
+          </div>
+        </div>
+
+        <a href="<%= url %>" target="_blank" style="
+          padding: 8px 16px;
+          background-color: #4376ff;
+          border-radius: 5px;
+          text-align: center;
+          display: block;
+          border: none;
+          cursor: pointer;
+          text-decoration: none;
+        ">
+          <span style="font-size: 16px;font-weight: 500; color: #fff;margin: 0;">
+            Klaim Sekarang
+          </span>
+        </a>
+      </div>
+
+      <div class="footer">
+        <div style="height: 1px;background-color: #333;width: 100%;margin-bottom: 32px;"></div>
+        <div
+          style="font-size: 12px; line-height: 20px;font-weight: 400;text-align: center;color: rgba(60, 60, 67, 0.6);">
+          <p style="
+            font-weight: 400;
+            font-size: 12px;
+            line-height: 16px;
+            color: #999;
+            margin: 0;">
+            Email ini dikirim secara otomatis. Mohon tidak membalas email ini karena akun ini tidak dipantau. Jika Anda
+            membutuhkan bantuan, silakan hubungi kami melalui fitur <b>Pesan Bantuan</b> atau <b>Tiket Diskusi</b> di
+            web app kami
+            <span>
+              <a href="https://app.vapezoo.com/" rel="noreferrer" target="_blank"
+                style="text-decoration: none; color: #789cfd">
+                app.vapezoo.com
+              </a>
+            </span>
+          </p>
+          <div style="margin: 16px 0; display: flex;">
+            <div style="margin: 0 auto; display: flex;">
+              <a href="https://www.instagram.com/vapezoo_official/" target="_blank" style="display: block;">
+                <img src="https://dashboard.vapezoo.com/assets/icon/sosmed/instagram.png" alt="" style="    width: 30px;
+                height: 30px;" />
+              </a>
+              <a href="https://www.youtube.com/zoolyfemedia" target="_blank" style="display: block;">
+                <img src="https://dashboard.vapezoo.com/assets/icon/sosmed/youtube.png" alt="" style="    width: 30px;
+                height: 30px;" />
+              </a>
+            </div>
+          </div>
+          <p style="
+            font-weight: 400;
+            font-size: 12px;
+            line-height: 16px;
+            color: #999;
+            margin: 0;
+          ">
+            Jl. Panjang No.71, RT.6/RW.1, Kedoya Sel., Kec. Kb. Jeruk, Kota Jakarta Barat, Daerah Khusus Ibukota Jakarta
+            11520
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- this ensures Gmail doesn't trim the email -->
+  <span style="opacity: 0">
+    <%= randomness %>
+  </span>
+</body>
+
+</html>
